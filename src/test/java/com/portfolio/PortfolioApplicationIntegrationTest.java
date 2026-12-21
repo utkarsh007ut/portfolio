@@ -2,6 +2,7 @@ package com.portfolio;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
@@ -22,14 +23,18 @@ class PortfolioApplicationIntegrationTest {
     @Autowired
     private MockMvc mockMvc;
 
+    @Value("${app.profile.name}")
+    private String profileName;
+
     @Test
     void homeRendersPageWithProjectsAndSkills() throws Exception {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("index"))
-                .andExpect(model().attributeExists("projects", "skills", "contactForm"))
+                .andExpect(model().attributeExists("projects", "skills", "contactForm", "profileName", "profileTagline"))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Featured Projects")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Skills")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Skills")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Hello, I am " + profileName)));
     }
 
     @Test

@@ -20,11 +20,11 @@ class HomeControllerTest {
 
     @BeforeEach
     void setUp() {
-        controller = new HomeController(new ProjectService(), new SkillService());
+        controller = new HomeController(new ProjectService(), new SkillService(), "Your Name", "Write one sentence about what you do here.");
     }
 
     @Test
-    void homeAddsProjectsSkillsAndEmptyFormToModel() {
+    void homeAddsProjectsSkillsProfileAndEmptyFormToModel() {
         ExtendedModelMap model = new ExtendedModelMap();
 
         String view = controller.home(model);
@@ -32,6 +32,8 @@ class HomeControllerTest {
         assertEquals("index", view);
         assertTrue(model.containsAttribute("projects"));
         assertTrue(model.containsAttribute("skills"));
+        assertEquals("Your Name", model.get("profileName"));
+        assertEquals("Write one sentence about what you do here.", model.get("profileTagline"));
         assertInstanceOf(ContactForm.class, model.get("contactForm"));
     }
 
@@ -48,6 +50,7 @@ class HomeControllerTest {
         assertEquals("index", view);
         assertTrue(model.containsAttribute("projects"));
         assertTrue(model.containsAttribute("skills"));
+        assertEquals("Your Name", model.get("profileName"));
         assertTrue(redirectAttributes.getFlashAttributes().isEmpty());
     }
 

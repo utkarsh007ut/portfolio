@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title th:text="${profileName} + ' - Portfolio'">My Portfolio</title>
     <link th:href="@{/css/style.css}" rel="stylesheet">
 </head>
 <body>
@@ -11,8 +11,8 @@
 
 <main>
     <section id="hero" class="hero">
-        <h1>Hello, I am Your Name</h1>
-        <p>Write one sentence about what you do here.</p>
+        <h1 th:text="'Hello, I am ' + ${profileName}">Hello, I am Your Name</h1>
+        <p th:text="${profileTagline}">Write one sentence about what you do here.</p>
         <a class="button" href="#projects">View Projects</a>
     </section>
 

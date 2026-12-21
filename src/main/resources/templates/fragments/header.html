@@ -3,7 +3,7 @@
 <body>
 <header th:fragment="header">
     <nav class="navbar">
-        <a class="brand" th:href="@{/}">Your Name</a>
+        <a class="brand" th:href="@{/}" th:text="${profileName}">Your Name</a>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
