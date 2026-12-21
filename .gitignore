@@ -1,0 +1,18 @@
+# Maven wrapper jar is committed; keep wrapper files tracked
+# (do not ignore .mvn/wrapper/)
+
+# Build output
+target/
+
+# IDE specific
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Tooling artifacts
+.tiermux/
