@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.util.HtmlUtils;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
@@ -31,9 +32,12 @@ class PortfolioApplicationIntegrationTest {
     @Value("${app.profile.phone}")
     private String profilePhone;
 
+    @Value("${app.profile.photo:}")
+    private String profilePhoto;
+
     @Test
     void homeRendersPageWithProjectsSkillsAndContactDetails() throws Exception {
-        mockMvc.perform(get("/"))
+        var result = mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("index"))
                 .andExpect(model().attributeExists("projects"))
@@ -45,6 +49,15 @@ class PortfolioApplicationIntegrationTest {
                 .andExpect(content().string(containsString("mailto:" + profileEmail)))
                 .andExpect(content().string(containsString("tel:" + profilePhone)))
                 .andExpect(content().string(containsString(profilePhone)))
-                .andExpect(content().string(not(containsString("name=\"message\""))));
+                .andExpect(content().string(not(containsString("name=\"message\""))))
+                .andReturn();
+
+        String html = result.getResponse().getContentAsString();
+        if (profilePhoto == null || profilePhoto.isBlank()) {
+            org.junit.jupiter.api.Assertions.assertFalse(html.contains("class=\"hero-photo\""));
+        } else {
+            org.junit.jupiter.api.Assertions.assertTrue(
+                    html.contains("src=\"" + HtmlUtils.htmlEscape(profilePhoto) + "\""));
+        }
     }
 }

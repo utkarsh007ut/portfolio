@@ -17,7 +17,8 @@ class HomeControllerTest {
     void setUp() {
         controller = new HomeController(new ProjectService(), new SkillService(),
                 "Your Name", "Write one sentence about what you do here.", "About me.", "More about me.",
-                "you@example.com", "9267961650", "https://github.com/you", "https://linkedin.com/in/you", "/resume.pdf");
+                "you@example.com", "9267961650", "https://github.com/you", "https://linkedin.com/in/you", "/resume.pdf",
+                "/images/profile.jpg");
     }
 
     @Test
@@ -38,5 +39,6 @@ class HomeControllerTest {
         assertEquals("https://github.com/you", model.get("profileGithub"));
         assertEquals("https://linkedin.com/in/you", model.get("profileLinkedin"));
         assertEquals("/resume.pdf", model.get("profileResumeUrl"));
+        assertEquals("/images/profile.jpg", model.get("profilePhoto"));
     }
 }

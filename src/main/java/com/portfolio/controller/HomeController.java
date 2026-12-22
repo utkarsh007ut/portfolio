@@ -21,6 +21,7 @@ public class HomeController {
     private final String profileGithub;
     private final String profileLinkedin;
     private final String profileResumeUrl;
+    private final String profilePhoto;
 
     public HomeController(ProjectService projectService,
                           SkillService skillService,
@@ -32,7 +33,8 @@ public class HomeController {
                           @Value("${app.profile.phone:}") String profilePhone,
                           @Value("${app.profile.github:}") String profileGithub,
                           @Value("${app.profile.linkedin:}") String profileLinkedin,
-                          @Value("${app.profile.resume-url:}") String profileResumeUrl) {
+                          @Value("${app.profile.resume-url:}") String profileResumeUrl,
+                          @Value("${app.profile.photo:}") String profilePhoto) {
         this.projectService = projectService;
         this.skillService = skillService;
         this.profileName = profileName;
@@ -44,6 +46,7 @@ public class HomeController {
         this.profileGithub = profileGithub;
         this.profileLinkedin = profileLinkedin;
         this.profileResumeUrl = profileResumeUrl;
+        this.profilePhoto = profilePhoto;
     }
 
     @GetMapping("/")
@@ -64,5 +67,6 @@ public class HomeController {
         model.addAttribute("profileGithub", profileGithub);
         model.addAttribute("profileLinkedin", profileLinkedin);
         model.addAttribute("profileResumeUrl", profileResumeUrl);
+        model.addAttribute("profilePhoto", profilePhoto);
     }
 }

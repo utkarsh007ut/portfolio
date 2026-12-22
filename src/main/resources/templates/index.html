@@ -10,22 +10,39 @@
     <link th:href="@{/css/style.css}" rel="stylesheet">
 </head>
 <body>
+<div class="ambient" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-one"></div>
+    <div class="ambient-orb ambient-orb-two"></div>
+    <div class="ambient-orb ambient-orb-three"></div>
+    <div class="ambient-grain"></div>
+</div>
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
 <div th:replace="~{fragments/header :: header}"></div>
 
 <main>
     <section id="hero" class="hero">
-        <div class="hero-bg" aria-hidden="true"></div>
-        <div class="hero-content">
-            <p class="eyebrow">Portfolio</p>
-            <h1>
-                <span class="hero-greeting">Hello, I am</span>
-                <span class="hero-name" th:text="${profileName}">Your Name</span>
-            </h1>
-            <p class="hero-tagline" th:text="${profileTagline}">Write one sentence about what you do here.</p>
-            <div class="hero-actions">
-                <a class="button button-primary" href="#projects">View Projects</a>
-                <a class="button button-ghost" href="#contact">Get in Touch</a>
-                <a class="button button-ghost" th:if="${@linkSafety.isSafeHttpUrl(profileResumeUrl)}" th:href="${profileResumeUrl}" target="_blank" rel="noopener">Resume</a>
+        <div class="hero-bg" aria-hidden="true">
+            <div class="hero-grid"></div>
+            <div class="hero-halo"></div>
+        </div>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <p class="eyebrow"><span class="eyebrow-rule"></span>Portfolio</p>
+                <h1>
+                    <span class="hero-greeting">Hello, I am</span>
+                    <span class="hero-name" th:text="${profileName}">Your Name</span>
+                </h1>
+                <p class="hero-tagline" th:text="${profileTagline}">Write one sentence about what you do here.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#projects">View Projects</a>
+                    <a class="button button-ghost" href="#contact">Get in Touch</a>
+                    <a class="button button-ghost" th:if="${@linkSafety.isSafeHttpUrl(profileResumeUrl)}" th:href="${profileResumeUrl}" target="_blank" rel="noopener">Resume</a>
+                </div>
+            </div>
+            <div class="hero-photo" th:if="${@linkSafety.isSafeHttpUrl(profilePhoto)}">
+                <div class="hero-photo-ring" aria-hidden="true"></div>
+                <div class="hero-photo-orbit" aria-hidden="true"><span></span></div>
+                <img th:src="@{${profilePhoto}}" th:alt="${profileName} + ' portrait'" width="420" height="420" loading="eager">
             </div>
         </div>
         <div class="hero-scroll" aria-hidden="true">
@@ -38,6 +55,7 @@
         <div class="section-head">
             <p class="section-eyebrow">01</p>
             <h2>About</h2>
+            <span class="section-rule" aria-hidden="true"></span>
         </div>
         <div class="about-content">
             <p class="about-lead" th:if="${!#strings.isEmpty(profileAbout)}" th:text="${profileAbout}">Add your real introduction here.</p>
@@ -49,6 +67,7 @@
         <div class="section-head">
             <p class="section-eyebrow">02</p>
             <h2>Skills</h2>
+            <span class="section-rule" aria-hidden="true"></span>
         </div>
         <div class="skill-list">
             <span class="skill-tag" th:each="skill : ${skills}" th:text="${skill.name}">Skill</span>
@@ -59,6 +78,7 @@
         <div class="section-head">
             <p class="section-eyebrow">03</p>
             <h2>Featured Projects</h2>
+            <span class="section-rule" aria-hidden="true"></span>
         </div>
         <div class="project-grid">
             <article class="project-card" th:each="p : ${projects}">
@@ -81,6 +101,7 @@
         <div class="section-head">
             <p class="section-eyebrow">04</p>
             <h2>Contact</h2>
+            <span class="section-rule" aria-hidden="true"></span>
         </div>
         <p class="contact-note">Feel free to reach out for opportunities, collaborations, or a friendly hello.</p>
 

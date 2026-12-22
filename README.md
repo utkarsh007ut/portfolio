@@ -23,7 +23,7 @@ Open http://localhost:8080/ in your browser. Stop the server with `Ctrl+C`.
 .\mvnw.cmd test
 ```
 
-The suite contains unit tests (controller, services, form validation) and an integration test that boots the full Spring context.
+The suite contains unit tests (controller, services) and an integration test that boots the full Spring context.
 
 ## Build a jar
 
@@ -58,6 +58,7 @@ Edit `src/main/resources/application.properties`:
 - `app.profile.name`, `app.profile.tagline`, `app.profile.about`, `app.profile.about-detail`
 - `app.profile.email`, `app.profile.phone`, `app.profile.github`, `app.profile.linkedin`
 - `app.profile.resume-url` (`/resume.pdf` for a local file in `src/main/resources/static/`, or a full `https://...` URL)
+- `app.profile.photo` (e.g. `/images/profile.png` from `src/main/resources/static/images/`, or a full `https://...` URL; leave blank to hide the portrait)
 
 Project entries (title/description/tech/demo/GitHub links) live in `src/main/java/com/portfolio/service/ProjectService.java`. Skills live in `src/main/java/com/portfolio/service/SkillService.java`.
 
