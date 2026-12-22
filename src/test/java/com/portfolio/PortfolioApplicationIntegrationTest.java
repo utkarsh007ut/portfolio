@@ -28,6 +28,9 @@ class PortfolioApplicationIntegrationTest {
     @Value("${app.profile.email}")
     private String profileEmail;
 
+    @Value("${app.profile.phone}")
+    private String profilePhone;
+
     @Test
     void homeRendersPageWithProjectsSkillsAndContactDetails() throws Exception {
         mockMvc.perform(get("/"))
@@ -40,6 +43,8 @@ class PortfolioApplicationIntegrationTest {
                 .andExpect(content().string(containsString("Portfolio Website")))
                 .andExpect(content().string(containsString("Spring Boot")))
                 .andExpect(content().string(containsString("mailto:" + profileEmail)))
+                .andExpect(content().string(containsString("tel:" + profilePhone)))
+                .andExpect(content().string(containsString(profilePhone)))
                 .andExpect(content().string(not(containsString("name=\"message\""))));
     }
 }

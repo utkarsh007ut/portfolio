@@ -56,12 +56,12 @@ src/test/java/com/portfolio/         Unit and integration tests
 Edit `src/main/resources/application.properties`:
 
 - `app.profile.name`, `app.profile.tagline`, `app.profile.about`, `app.profile.about-detail`
-- `app.profile.email`, `app.profile.github`, `app.profile.linkedin`
+- `app.profile.email`, `app.profile.phone`, `app.profile.github`, `app.profile.linkedin`
 - `app.profile.resume-url` (`/resume.pdf` for a local file in `src/main/resources/static/`, or a full `https://...` URL)
 
 Project entries (title/description/tech/demo/GitHub links) live in `src/main/java/com/portfolio/service/ProjectService.java`. Skills live in `src/main/java/com/portfolio/service/SkillService.java`.
 
 ## Notes
 
-- The contact section shows direct contact details (email/social links) only.
+- The contact section shows direct contact details (email/phone/social links) only.
 - External links are rendered only when they use a safe `http(s)`/relative URL.

@@ -17,6 +17,7 @@ public class HomeController {
     private final String profileAbout;
     private final String profileAboutDetail;
     private final String profileEmail;
+    private final String profilePhone;
     private final String profileGithub;
     private final String profileLinkedin;
     private final String profileResumeUrl;
@@ -28,6 +29,7 @@ public class HomeController {
                           @Value("${app.profile.about:}") String profileAbout,
                           @Value("${app.profile.about-detail:}") String profileAboutDetail,
                           @Value("${app.profile.email:}") String profileEmail,
+                          @Value("${app.profile.phone:}") String profilePhone,
                           @Value("${app.profile.github:}") String profileGithub,
                           @Value("${app.profile.linkedin:}") String profileLinkedin,
                           @Value("${app.profile.resume-url:}") String profileResumeUrl) {
@@ -38,6 +40,7 @@ public class HomeController {
         this.profileAbout = profileAbout;
         this.profileAboutDetail = profileAboutDetail;
         this.profileEmail = profileEmail;
+        this.profilePhone = profilePhone;
         this.profileGithub = profileGithub;
         this.profileLinkedin = profileLinkedin;
         this.profileResumeUrl = profileResumeUrl;
@@ -57,6 +60,7 @@ public class HomeController {
         model.addAttribute("profileAbout", profileAbout);
         model.addAttribute("profileAboutDetail", profileAboutDetail);
         model.addAttribute("profileEmail", profileEmail);
+        model.addAttribute("profilePhone", profilePhone);
         model.addAttribute("profileGithub", profileGithub);
         model.addAttribute("profileLinkedin", profileLinkedin);
         model.addAttribute("profileResumeUrl", profileResumeUrl);
