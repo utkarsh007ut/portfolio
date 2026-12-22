@@ -1,8 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<footer th:fragment="footer">
-    <p>Replace this with your own footer text.</p>
+<footer class="site-footer" th:fragment="footer">
+    <div class="footer-inner">
+        <p class="footer-brand" th:text="${profileName}">Your Name</p>
+        <p class="footer-note">Built with Java, Spring Boot &amp; Thymeleaf.</p>
+    </div>
 </footer>
 </body>
 </html>

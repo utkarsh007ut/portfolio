@@ -40,15 +40,28 @@ src/main/java/com/portfolio/
   controller/HomeController.java     Handles / and POST /contact
   model/                             Project, Skill and ContactForm classes
   service/                           ProjectService and SkillService (placeholder data)
+  util/LinkSafety.java               Allows only safe http(s)/relative/# links in templates
 src/main/resources/
   templates/index.html               Home page
   templates/fragments/               Reusable header and footer
   static/css/style.css               Styles
   static/js/main.js                  Client-side script
-  application.properties             Server and Thymeleaf settings
+  static/resume.pdf                  Resume served at /resume.pdf (optional)
+  application.properties             Server, profile and contact settings
 src/test/java/com/portfolio/         Unit and integration tests
 ```
 
-## Content status
+## Configure your content
 
-All names, project descriptions and contact details are placeholders. Replace them with your own information before publishing. The contact form is a demo: it validates input but does not send email.
+Edit `src/main/resources/application.properties`:
+
+- `app.profile.name`, `app.profile.tagline`, `app.profile.about`, `app.profile.about-detail`
+- `app.profile.email`, `app.profile.github`, `app.profile.linkedin`
+- `app.profile.resume-url` (`/resume.pdf` for a local file in `src/main/resources/static/`, or a full `https://...` URL)
+
+Project entries (title/description/tech/demo/GitHub links) live in `src/main/java/com/portfolio/service/ProjectService.java`. Skills live in `src/main/java/com/portfolio/service/SkillService.java`.
+
+## Notes
+
+- The contact form is a demo: it validates input but does not send email.
+- External links are rendered only when they use a safe `http(s)`/relative URL.

@@ -7,6 +7,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -31,28 +32,32 @@ class PortfolioApplicationIntegrationTest {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("index"))
-                .andExpect(model().attributeExists("projects", "skills", "contactForm", "profileName", "profileTagline"))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Featured Projects")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Skills")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Hello, I am " + profileName)));
+                .andExpect(model().attributeExists("projects"))
+                .andExpect(model().attributeExists("skills"))
+                .andExpect(model().attributeExists("contactForm"))
+                .andExpect(content().string(containsString("Hello, I am")))
+                .andExpect(content().string(containsString(profileName)))
+                .andExpect(content().string(containsString("Portfolio Website")))
+                .andExpect(content().string(containsString("Spring Boot")));
     }
 
     @Test
-    void invalidContactShowsFieldErrors() throws Exception {
-        mockMvc.perform(post("/contact"))
+    void invalidContactSubmissionReturnsErrors() throws Exception {
+        mockMvc.perform(post("/contact")
+                        .param("name", "")
+                        .param("email", "bad-email")
+                        .param("message", ""))
                 .andExpect(status().isOk())
                 .andExpect(view().name("index"))
-                .andExpect(model().attributeHasFieldErrors("contactForm", "name"))
-                .andExpect(model().attributeHasFieldErrors("contactForm", "email"))
-                .andExpect(model().attributeHasFieldErrors("contactForm", "message"));
+                .andExpect(model().attributeHasFieldErrors("contactForm", "name", "email", "message"));
     }
 
     @Test
-    void validContactRedirectsWithFlashMessage() throws Exception {
+    void validContactSubmissionRedirectsWithSuccess() throws Exception {
         mockMvc.perform(post("/contact")
-                        .param("name", "Alice")
-                        .param("email", "alice@example.com")
-                        .param("message", "Hello"))
+                        .param("name", "Test User")
+                        .param("email", "test@example.com")
+                        .param("message", "Hello there"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/"))
                 .andExpect(flash().attribute("contactSuccess", true));

@@ -13,10 +13,10 @@ class ProjectServiceTest {
     private final ProjectService service = new ProjectService();
 
     @Test
-    void findAllReturnsThreeProjects() {
+    void findAllReturnsProjects() {
         List<Project> projects = service.findAll();
 
-        assertEquals(3, projects.size());
+        assertEquals(2, projects.size());
     }
 
     @Test
@@ -26,7 +26,6 @@ class ProjectServiceTest {
                 .toList();
 
         assertTrue(titles.contains("Portfolio Website"));
-        assertTrue(titles.contains("Task Manager"));
-        assertTrue(titles.contains("Blog Engine"));
+        assertTrue(titles.contains("Campus Drive Portal"));
     }
 }

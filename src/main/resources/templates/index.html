@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${profileName} + ' - Portfolio'">My Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link th:href="@{/css/style.css}" rel="stylesheet">
 </head>
 <body>
@@ -11,36 +14,80 @@
 
 <main>
     <section id="hero" class="hero">
-        <h1 th:text="'Hello, I am ' + ${profileName}">Hello, I am Your Name</h1>
-        <p th:text="${profileTagline}">Write one sentence about what you do here.</p>
-        <a class="button" href="#projects">View Projects</a>
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-content">
+            <p class="eyebrow">Portfolio</p>
+            <h1>
+                <span class="hero-greeting">Hello, I am</span>
+                <span class="hero-name" th:text="${profileName}">Your Name</span>
+            </h1>
+            <p class="hero-tagline" th:text="${profileTagline}">Write one sentence about what you do here.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#projects">View Projects</a>
+                <a class="button button-ghost" href="#contact">Get in Touch</a>
+                <a class="button button-ghost" th:if="${@linkSafety.isSafeHttpUrl(profileResumeUrl)}" th:href="${profileResumeUrl}" target="_blank" rel="noopener">Resume</a>
+            </div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
     </section>
 
-    <section id="about" class="section">
-        <h2>About</h2>
-        <p>Add your real introduction here.</p>
+    <section id="about" class="section reveal">
+        <div class="section-head">
+            <p class="section-eyebrow">01</p>
+            <h2>About</h2>
+        </div>
+        <div class="about-content">
+            <p class="about-lead" th:if="${!#strings.isEmpty(profileAbout)}" th:text="${profileAbout}">Add your real introduction here.</p>
+            <p th:if="${!#strings.isEmpty(profileAboutDetail)}" th:text="${profileAboutDetail}">Add more detail about your work and focus.</p>
+        </div>
     </section>
 
-    <section id="skills" class="section">
-        <h2>Skills</h2>
+    <section id="skills" class="section reveal">
+        <div class="section-head">
+            <p class="section-eyebrow">02</p>
+            <h2>Skills</h2>
+        </div>
         <div class="skill-list">
             <span class="skill-tag" th:each="skill : ${skills}" th:text="${skill.name}">Skill</span>
         </div>
     </section>
 
-    <section id="projects" class="section">
-        <h2>Featured Projects</h2>
+    <section id="projects" class="section reveal">
+        <div class="section-head">
+            <p class="section-eyebrow">03</p>
+            <h2>Featured Projects</h2>
+        </div>
         <div class="project-grid">
-            <div class="project-card" th:each="p : ${projects}">
+            <article class="project-card" th:each="p : ${projects}">
+                <div class="project-card-top">
+                    <span class="project-index" th:text="${p.id}">01</span>
+                    <span class="project-arrow" aria-hidden="true">&rarr;</span>
+                </div>
                 <h3 th:text="${p.title}">Project Title</h3>
                 <p th:text="${p.description}">Project description.</p>
-            </div>
+                <p class="project-tech" th:if="${!#strings.isEmpty(p.tech)}" th:text="${p.tech}">Tech stack</p>
+                <div class="project-links" th:if="${@linkSafety.isSafeHttpUrl(p.demoUrl) or @linkSafety.isSafeHttpUrl(p.githubUrl)}">
+                    <a class="project-link" th:if="${@linkSafety.isSafeHttpUrl(p.demoUrl)}" th:href="${p.demoUrl}" target="_blank" rel="noopener">Live Demo</a>
+                    <a class="project-link" th:if="${@linkSafety.isSafeHttpUrl(p.githubUrl)}" th:href="${p.githubUrl}" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
         </div>
     </section>
 
-    <section id="contact" class="section">
-        <h2>Contact</h2>
-        <p>Add your real contact details here.</p>
+    <section id="contact" class="section reveal">
+        <div class="section-head">
+            <p class="section-eyebrow">04</p>
+            <h2>Contact</h2>
+        </div>
+        <p th:if="${#strings.isEmpty(profileEmail) and !@linkSafety.isSafeHttpUrl(profileGithub) and !@linkSafety.isSafeHttpUrl(profileLinkedin)}">Add your real contact details here.</p>
+        <div class="contact-links" th:if="${!#strings.isEmpty(profileEmail) or @linkSafety.isSafeHttpUrl(profileGithub) or @linkSafety.isSafeHttpUrl(profileLinkedin)}">
+            <a class="contact-link" th:if="${!#strings.isEmpty(profileEmail)}" th:href="'mailto:' + ${profileEmail}" th:text="${profileEmail}">email@example.com</a>
+            <a class="contact-link" th:if="${@linkSafety.isSafeHttpUrl(profileGithub)}" th:href="${profileGithub}" target="_blank" rel="noopener">GitHub</a>
+            <a class="contact-link" th:if="${@linkSafety.isSafeHttpUrl(profileLinkedin)}" th:href="${profileLinkedin}" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
 
         <p class="form-success" th:if="${contactSuccess}">
             Thanks! Your message was received. (Demo only — nothing was sent.)
@@ -65,7 +112,7 @@
                 <span class="form-error" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></span>
             </div>
 
-            <button class="button" type="submit">Send Message</button>
+            <button class="button button-primary" type="submit">Send Message</button>
         </form>
     </section>
 </main>

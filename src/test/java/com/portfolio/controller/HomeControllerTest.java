@@ -20,7 +20,9 @@ class HomeControllerTest {
 
     @BeforeEach
     void setUp() {
-        controller = new HomeController(new ProjectService(), new SkillService(), "Your Name", "Write one sentence about what you do here.");
+        controller = new HomeController(new ProjectService(), new SkillService(),
+                "Your Name", "Write one sentence about what you do here.", "About me.", "More about me.",
+                "you@example.com", "https://github.com/you", "https://linkedin.com/in/you", "/resume.pdf");
     }
 
     @Test
@@ -34,6 +36,12 @@ class HomeControllerTest {
         assertTrue(model.containsAttribute("skills"));
         assertEquals("Your Name", model.get("profileName"));
         assertEquals("Write one sentence about what you do here.", model.get("profileTagline"));
+        assertEquals("About me.", model.get("profileAbout"));
+        assertEquals("More about me.", model.get("profileAboutDetail"));
+        assertEquals("you@example.com", model.get("profileEmail"));
+        assertEquals("https://github.com/you", model.get("profileGithub"));
+        assertEquals("https://linkedin.com/in/you", model.get("profileLinkedin"));
+        assertEquals("/resume.pdf", model.get("profileResumeUrl"));
         assertInstanceOf(ContactForm.class, model.get("contactForm"));
     }
 
@@ -51,6 +59,7 @@ class HomeControllerTest {
         assertTrue(model.containsAttribute("projects"));
         assertTrue(model.containsAttribute("skills"));
         assertEquals("Your Name", model.get("profileName"));
+        assertEquals("you@example.com", model.get("profileEmail"));
         assertTrue(redirectAttributes.getFlashAttributes().isEmpty());
     }
 
