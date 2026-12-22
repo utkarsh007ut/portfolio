@@ -82,38 +82,13 @@
             <p class="section-eyebrow">04</p>
             <h2>Contact</h2>
         </div>
-        <p th:if="${#strings.isEmpty(profileEmail) and !@linkSafety.isSafeHttpUrl(profileGithub) and !@linkSafety.isSafeHttpUrl(profileLinkedin)}">Add your real contact details here.</p>
-        <div class="contact-links" th:if="${!#strings.isEmpty(profileEmail) or @linkSafety.isSafeHttpUrl(profileGithub) or @linkSafety.isSafeHttpUrl(profileLinkedin)}">
+        <p class="contact-note">Feel free to reach out via email or the links below.</p>
+
+        <div class="contact-links">
             <a class="contact-link" th:if="${!#strings.isEmpty(profileEmail)}" th:href="'mailto:' + ${profileEmail}" th:text="${profileEmail}">email@example.com</a>
             <a class="contact-link" th:if="${@linkSafety.isSafeHttpUrl(profileGithub)}" th:href="${profileGithub}" target="_blank" rel="noopener">GitHub</a>
             <a class="contact-link" th:if="${@linkSafety.isSafeHttpUrl(profileLinkedin)}" th:href="${profileLinkedin}" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-
-        <p class="form-success" th:if="${contactSuccess}">
-            Thanks! Your message was received. (Demo only — nothing was sent.)
-        </p>
-
-        <form class="contact-form" th:action="@{/contact}" th:object="${contactForm}" method="post" novalidate>
-            <div class="form-field">
-                <label for="name">Name</label>
-                <input id="name" type="text" th:field="*{name}">
-                <span class="form-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
-            </div>
-
-            <div class="form-field">
-                <label for="email">Email</label>
-                <input id="email" type="email" th:field="*{email}">
-                <span class="form-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
-            </div>
-
-            <div class="form-field">
-                <label for="message">Message</label>
-                <textarea id="message" rows="5" th:field="*{message}"></textarea>
-                <span class="form-error" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></span>
-            </div>
-
-            <button class="button button-primary" type="submit">Send Message</button>
-        </form>
     </section>
 </main>
 

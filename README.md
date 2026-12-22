@@ -37,8 +37,8 @@ java -jar target\portfolio-0.0.1-SNAPSHOT.jar
 ```
 src/main/java/com/portfolio/
   PortfolioApplication.java          Application entry point
-  controller/HomeController.java     Handles / and POST /contact
-  model/                             Project, Skill and ContactForm classes
+  controller/HomeController.java     Handles / and populates the page model
+  model/                             Project and Skill classes
   service/                           ProjectService and SkillService (placeholder data)
   util/LinkSafety.java               Allows only safe http(s)/relative/# links in templates
 src/main/resources/
@@ -63,5 +63,5 @@ Project entries (title/description/tech/demo/GitHub links) live in `src/main/jav
 
 ## Notes
 
-- The contact form is a demo: it validates input but does not send email.
+- The contact section shows direct contact details (email/social links) only.
 - External links are rendered only when they use a safe `http(s)`/relative URL.
