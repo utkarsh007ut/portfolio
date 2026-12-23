@@ -1,10 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 <footer class="site-footer" th:fragment="footer">
     <div class="footer-inner">
         <p class="footer-brand" th:text="${profileName}">Your Name</p>
-        <p class="footer-note">Built with Java, Spring Boot &amp; Thymeleaf.</p>
+        <p class="footer-note">Designed &amp; built with care.</p>
+        <p class="footer-copy">&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> <span th:text="${profileName}">Your Name</span>. All rights reserved.</p>
     </div>
 </footer>
 </body>
