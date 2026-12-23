@@ -1,0 +1,7 @@
+.git
+.idea
+.vscode
+.tiermux
+.mvn
+target
+*.log
